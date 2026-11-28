@@ -9,16 +9,14 @@
 
 __author__: str = "Aleksander Sapieha"
 __author_email__: str = "sourceguy68@gmail.com"
-__version__: str = "1.0.0"
-
+__version__: str = "1.0.1"
 
 class Random:
     def __init__(self, seed: int) -> None:
-        if seed:
-            self.seed: int = seed
+        self.seed: int = seed
 
     def __version__(self) -> str:
-        return "1.0.0"
+        return "1.0.1"
 
     def __name__(self) -> str:
         return "Random"
@@ -30,8 +28,7 @@ class Random:
         return "sourceguy68@gmail.com"
 
     def percent_roll(self) -> float:
-        self.seed = (self.seed * 1103515245 + 12345) % (2**31)
-        return self.seed / (2**31)
+        return ((self.seed * 1103515245 + 12345) % (2**31)) / (2**31)
 
     def range_roll(self, minimum: int, maximum: int) -> int:
         if minimum <= maximum:
@@ -51,3 +48,10 @@ class Random:
             return True
         except:
             return False
+
+    def roll_seed(self) -> bool:
+        if self.seed == None:
+            return False
+        else:
+            self.seed = ((self.seed * 1103515245 + 12345) % (2**31))
+            return True

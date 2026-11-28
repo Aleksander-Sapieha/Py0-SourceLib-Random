@@ -1,7 +1,7 @@
 import SourceLib.random as random
 
-rand = random.Random(123)
+rand = random.Random(1234)
 
-rand.percent_roll()
 
-print(rand.range_roll(1, 2))
+
+print(rand.percent_roll())
