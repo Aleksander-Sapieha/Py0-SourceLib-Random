@@ -1,0 +1,53 @@
+#
+#   SourceLib/random/random.py0
+#
+#   Author: Aleksander Sapieha (sourceguy68@gmail.com)
+#   
+#   Contributors:
+#   Aleksander Sapieha (sourceguy68@gmail.com)
+#
+
+__author__: str = "Aleksander Sapieha"
+__author_email__: str = "sourceguy68@gmail.com"
+__version__: str = "1.0.0"
+
+
+class Random:
+    def __init__(self, seed: int) -> None:
+        if seed:
+            self.seed: int = seed
+
+    def __version__(self) -> str:
+        return "1.0.0"
+
+    def __name__(self) -> str:
+        return "Random"
+
+    def __author__(self) -> str:
+        return "Aleksander Sapieha"
+
+    def __author_email__(self) -> str:
+        return "sourceguy68@gmail.com"
+
+    def percent_roll(self) -> float:
+        self.seed = (self.seed * 1103515245 + 12345) % (2**31)
+        return self.seed / (2**31)
+
+    def range_roll(self, minimum: int, maximum: int) -> int:
+        if minimum <= maximum:
+            return int(self.percent_roll() * (maximum - minimum +1)) + minimum
+        else:
+            raise SyntaxError("Minimum has to be smaller than maximum!")
+
+    def chance(self, percent: float) -> bool:
+        return self.percent_roll() * 100 < percent
+
+    def seed(self) -> int:
+        return self.seed
+
+    def set_seed(self, seed) -> bool:
+        try:
+            self.seed = seed
+            return True
+        except:
+            return False
