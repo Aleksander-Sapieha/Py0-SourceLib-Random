@@ -1,6 +1,6 @@
 # Python Minimal SourceLib.random module
 
-This is a module for Python Minimal, that adds randomness
+This is a module for [Python Minimal](https://github.com/Aleksander-Sapieha/cpython-minimal), that adds randomness
 
 ### Note that if the user uses the same seed twice, then they get the same result. Remember that when coding!
 
